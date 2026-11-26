@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { ClothingProduct } from "../data/data";
 import ItemsContainer from "./ItemsContainer";
 import NavBar from "./NavBar";
 import CheckoutContainer from "./CheckoutContainer";
+import axios from "axios";
 
 interface ThriftHappensAppProps {
   products: ClothingProduct[];
@@ -48,7 +49,12 @@ export interface CheckoutContainerProps {
   handleEmptyCheckout: () => void;
 }
 
-export default function ThriftHappensApp({ products }: ThriftHappensAppProps) {
+export interface FormComponentProps {
+  clothesArticle: ClothingProduct;
+}
+
+export default function ThriftHappensApp() {
+  const [products, setProducts] = useState<ClothingProduct[]>([]);
   const [itemsQuantity, setItemsQuantity] = useState<ItemsQuantity[]>(
     products.map((prod) => ({
       id: prod.id,
@@ -56,8 +62,53 @@ export default function ThriftHappensApp({ products }: ThriftHappensAppProps) {
       remainQuantity: prod.quantity,
     })),
   );
+  const[clothesArticle, setClothesArticle] = useState<ClothingProduct>({
+    id: -1,
+    name:"",
+    image: "",
+    fit: "men",
+    category: "hoodie",
+    size: "M",
+    color: "",
+    description: "",
+    price: 0,
+    quantity: 0,
+    itemQuantity: 0,
+  })
 
+  
   const [checkoutItems, setCheckoutItems] = useState<CheckoutItem[]>([]);
+
+  async function getProductsFromDB() {
+    try {
+      const {data} = await axios.get("http://localhost:3000/data");
+      setProducts(data);
+      setItemsQuantity(data.map((product: ClothingProduct) => ({
+        id: product.id,
+        userQuantiy: 0,
+        remainQuantity: product.quantity
+      })));
+    } catch (error){
+      console.log("error");
+    }
+  }
+
+  useEffect(() => {
+      async function getProductsFromDB() {
+    try {
+      const {data} = await axios.get("http://localhost:3000/data");
+
+      setProducts(data.sort((a: ClothingProduct, b:ClothingProduct) => GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG));
+      setItemsQuantity(data.map((product: ClothingProduct) => ({
+        id: product.id,
+        userQuantiy: 0,
+        remainQuantity: product.quantity
+      })));
+    } catch (error){
+      console.log("error");
+    }
+  } getProductsFromDB();
+  })
 
   function handleAdjustQuantityCounter(
     id: number,
@@ -75,7 +126,7 @@ export default function ThriftHappensApp({ products }: ThriftHappensAppProps) {
                   : prev.userQuantity,
                 0,
               ),
-              remainQuantit: Math.max(
+              remainQuantity: Math.max(
                 prev.remainQuantity - delta <= remainQuantity
                   ? prev.remainQuantity - delta
                   : prev.remainQuantity,
@@ -152,6 +203,32 @@ export default function ThriftHappensApp({ products }: ThriftHappensAppProps) {
     (total, item) => total + item.price * item.userQuantity,
     0,
   );
+
+  async function handleOnSubmit(e: SubmitEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (clothesArticle.id === -1) {
+      try{
+        await axios.post("http://localhost:3000/data", 
+          {...clothesArticle, id: (parseInt(Math.random() * 10000 + 50)).toFixed(0)}).then((response) => SetResponseMessage(response.data.message));
+        await getProductsFromDB();
+        setClothesArticle({
+          id: -1,
+          name:"",
+          image: "",
+          fit: "men",
+          category: "hoodie",
+          size: "M",
+          color: "",
+          description: "",
+          price: 0,
+          quantity: 0,
+          itemQuantity: 0,
+        })
+      } catch (error){
+        console.log(error)
+      }
+    }
+  }
 
   return (
     <div>
