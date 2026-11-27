@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ChangeEvent } from "react";
+import { type SubmitEvent } from 'react';
 import type { ClothingProduct } from "../data/data";
 import ItemsContainer from "./ItemsContainer";
 import NavBar from "./NavBar";
@@ -53,6 +54,9 @@ export interface CheckoutContainerProps {
 
 export interface FormComponentProps {
   clothesArticle: ClothingProduct;
+  handleOnChange: (e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => void;
+  handleOnSubmit: (e: SubmitEvent<HTMLFormElement>) => void;
+
 }
 
 export default function ThriftHappensApp() {
@@ -80,6 +84,7 @@ export default function ThriftHappensApp() {
 
   
   const [checkoutItems, setCheckoutItems] = useState<CheckoutItem[]>([]);
+  const [responseMessage, setResponseMessage] = useState(0);
 
   async function getProductsFromDB() {
     try {
@@ -211,7 +216,7 @@ export default function ThriftHappensApp() {
     if (clothesArticle.id === -1) {
       try{
         await axios.post("http://localhost:3000/data", 
-          {...clothesArticle, id: (parseInt(Math.random() * 10000 + 50)).toFixed(0)}).then((response) => SetResponseMessage(response.data.message));
+          {...clothesArticle, id: (Math.random() * 10000 + 50).toFixed(0)}).then((response) => setResponseMessage(response.data.message));
         await getProductsFromDB();
         setClothesArticle({
           id: -1,
