@@ -1,9 +1,4 @@
 import mongoose from "mongoose";
-import type {
-    Fit,
-    ClothingCategory,
-    ClothingSize,
-} from "../../Frontend/src/data/data.ts";
 
 const ClothesItemSchema = new mongoose.Schema({
     name: {
@@ -41,7 +36,11 @@ const ClothesItemSchema = new mongoose.Schema({
         type:Number,
         required: true,
     },
+    itemQuantity: {
+        type:Number,
+        required: true,
+    },
 
 })
 
-export default mongoose.model("ClothesItem",ClothesItemSchema,"clothesItem");
+export default mongoose.model("ClothesItem",ClothesItemSchema,"clothesItems");

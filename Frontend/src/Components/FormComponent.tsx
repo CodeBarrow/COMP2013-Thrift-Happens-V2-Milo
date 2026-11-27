@@ -8,18 +8,19 @@ const clothingSize: ClothingSize[] = ["XS", "S", "M", "L", "XL", "XXL"];
 
 export default function FormComponent({
     clothesArticle,
+    responseMessage,
     handleOnChange,
     handleOnSubmit,
     }:FormComponentProps) {
         return (
             <div>
                 <form action = "" onSubmit={handleOnSubmit}>
-                    <label htmlFor = "name">Image: </label>
+                    <label htmlFor = "name">Name: </label>
                     <input 
                     type = "text"
                     name = "name"
                     id = "name"
-                    value = {clothesArticle.image}
+                    value = {clothesArticle.name}
                     onChange = {handleOnChange}/>
                     <br/>
                     <label htmlFor = "image">Image: </label>
@@ -50,7 +51,7 @@ export default function FormComponent({
                             {category}
                         </option>))}
                     </select>
-
+                    <br/>
                     <label htmlFor = "color">Color: </label>
                     <input
                     type = "text"
@@ -81,7 +82,7 @@ export default function FormComponent({
                         </option>))}
                     </select>
                     <br/>
-                    <label htmlFor = "price"></label>
+                    <label htmlFor = "price">Price:</label>
                     <input 
                     type = "number" 
                     name = "price" 
@@ -92,7 +93,7 @@ export default function FormComponent({
                     step={0.5}
                     />
                     <br/>
-                    <label htmlFor = "quantity"></label>
+                    <label htmlFor = "quantity">Quantity:</label>
                     <input 
                     type = "number" 
                     name = "quantity" 
@@ -105,7 +106,8 @@ export default function FormComponent({
                     
                     <button>Submit:</button>
                 </form>
-
+                <br/>
+                <p>{responseMessage}</p>
             </div>
         )
     }
