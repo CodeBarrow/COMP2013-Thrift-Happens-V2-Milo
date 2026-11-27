@@ -110,7 +110,7 @@ export default function ThriftHappensApp() {
       setProducts(data.sort((a: ClothingProduct, b:ClothingProduct) => b.id - a.id));
       setItemsQuantity(data.map((product: ClothingProduct) => ({
         id: product.id,
-        userQuantity: 0,
+        userQuantity: product.id,
         remainQuantity: product.quantity
       })));
     } catch (error){
