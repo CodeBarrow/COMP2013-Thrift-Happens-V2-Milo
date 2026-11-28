@@ -50,6 +50,7 @@ server.delete("/data/:id", async (request, response) => {
     const id = Number(request.params.id);
     try {
         await ClothesItem.findOneAndDelete({id})
+        response.status(200).send({message: `The item with id ${id} has been deleted successfully.`});
     } catch (error) {
         console.log(error);
         response.status(500).send(error);
@@ -58,10 +59,10 @@ server.delete("/data/:id", async (request, response) => {
 
 server.patch("/data/:id", async (request,response) => {
     const id = Number(request.params.id);
-    const {clothesArticle} = request.body;
+    const clothesArticle = request.body;
     try {
         await ClothesItem.findOneAndUpdate({id}, {...clothesArticle});
-        response.status(201).send({message: `Item with id ${id} has been successfully edited.`});
+        response.status(200).send({message: `Item with id ${id} has been successfully edited.`});
     } catch (error){
         console.log(error);
         response.status(500).send(error);

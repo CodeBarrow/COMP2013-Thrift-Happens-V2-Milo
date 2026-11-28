@@ -91,6 +91,9 @@ export default function ThriftHappensApp() {
   async function getProductsFromDB() {
     try {
       const {data} = await axios.get("http://localhost:3000/data");
+      if(!data) {
+        throw new Error("Failed to fetch resource");
+      }
       setProducts(data.sort((a: ClothingProduct, b:ClothingProduct) => b.id - a.id));
       setItemsQuantity(data.map((product: ClothingProduct) => ({
         id: product.id,
@@ -106,6 +109,9 @@ export default function ThriftHappensApp() {
       async function getProductsFromDB() {
     try {
       const {data} = await axios.get("http://localhost:3000/data");
+      if(!data) {
+        throw new Error("Failed to fetch resource");
+      }
       setProducts(data.sort((a: ClothingProduct, b:ClothingProduct) => b.id - a.id));
       setItemsQuantity(data.map((product: ClothingProduct) => ({
         id: product.id,
@@ -134,13 +140,7 @@ export default function ThriftHappensApp() {
                   ? prev.userQuantity + delta
                   : prev.userQuantity,
                 0,
-              ),
-              remainQuantity: Math.max(
-                prev.remainQuantity - delta <= remainQuantity
-                  ? prev.remainQuantity - delta
-                  : prev.remainQuantity,
-                0,
-              ),
+              )
             }
           : { ...prev },
       ),
