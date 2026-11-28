@@ -106,18 +106,18 @@ export default function ThriftHappensApp() {
       async function getProductsFromDB() {
     try {
       const {data} = await axios.get("http://localhost:3000/data");
-
       setProducts(data.sort((a: ClothingProduct, b:ClothingProduct) => b.id - a.id));
       setItemsQuantity(data.map((product: ClothingProduct) => ({
         id: product.id,
-        userQuantity: product.id,
+        userQuantity: 0,
         remainQuantity: product.quantity
-      })));
+      })),
+    );
     } catch (error){
       console.log(error);
     }
   } getProductsFromDB();
-  })
+  }, [])
 
   function handleAdjustQuantityCounter(
     id: number,
@@ -283,7 +283,7 @@ export default function ThriftHappensApp() {
   }
 
   function handleEditItem(id: number) {
-    const itemToEdit: ClothingProduct = products.find((item) => item.id === id ) || {...clothesArticle};
+    const itemToEdit: ClothingProduct = products.find((item) => item.id === id, ) || {...clothesArticle};
     setClothesArticle({...itemToEdit});
   }
 

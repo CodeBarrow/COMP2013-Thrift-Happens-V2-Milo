@@ -58,9 +58,9 @@ server.delete("/data/:id", async (request, response) => {
 
 server.patch("/data/:id", async (request,response) => {
     const id = Number(request.params.id);
-    const clothesArticle = request.body;
+    const {clothesArticle} = request.body;
     try {
-        await ClothesItem.findByIdAndUpdate({id}, {...clothesArticle});
+        await ClothesItem.findOneAndUpdate({id}, {...clothesArticle});
         response.status(201).send({message: `Item with id ${id} has been successfully edited.`});
     } catch (error){
         console.log(error);
